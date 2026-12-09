@@ -1,6 +1,6 @@
 # 3d-linux: Linux logos and mascots for your desk and your Christmas tree 🐧🎄
 
-Parametric, printable figures of Linux logos and mascots: the **Gentoo** logo, **Larry the Cow**, the **KDE** logo, the **Plasma** logo, **Konqi**, **Katie**, **Tux**, the **GNU** head, and the **Debian**, **Arch Linux** and **Fedora** logos. Each one is a colourful standee that stands upright on a pedestal with its name on it, and also a **Christmas tree ornament** with the drawing on both sides. **Znurt**, Gentoo's flying saucer, is an ornament only.
+Parametric, printable figures of Linux logos and mascots: the **Gentoo** logo, **Larry the Cow**, the **KDE** logo, the **Plasma** logo, **Konqi**, **Katie**, **Tux**, the **GNU** head, and the **Debian**, **Arch Linux** and **Fedora** logos. Each one is a colourful standee that stands upright on a pedestal with its name on it, and also a **Christmas tree ornament** with the drawing on both sides. **Znurt**, Gentoo's flying saucer, and the **GNOME** logo are ornaments only.
 
 Everything is written in Python with [build123d](https://github.com/gumyr/build123d). The shapes come from the official SVG artwork, and every size, colour and clearance is a parameter.
 
@@ -27,8 +27,9 @@ Everything is written in Python with [build123d](https://github.com/gumyr/build1
 | `arch_logo` | 100 mm | white → blue (without the ™) | blue, white lettering | 70 mm, back mirrored |
 | `fedora_logo` | 100 mm | light blue → white | light blue, white lettering | 70 mm, back mirrored |
 | `znurt` | — | violet → white → black → orange | — | 35 mm (104 mm wide), back mirrored, hangs from its antenna |
+| `gnome_logo` | — | white → black | — | 61 mm, centred on an 83 mm disc, same on both sides |
 
-The height is the height of the drawing. The ornaments use the same colour bands as the standees. Znurt is an ornament only: no standee and no pedestal.
+The height is the height of the drawing. The ornaments use the same colour bands as the standees. Znurt and the GNOME logo are ornaments only: no standee and no pedestal.
 
 The filaments are the ones on the author's shelf (Prusament PETG): black, white, red, yellow gold, green, orange, violet, grey and blue. Katie and the Fedora logo keep their official colours instead, which are not on the shelf: light blue (Fedora, #51a2da) and light green, bright green and yellow (Katie; her amber prints in yellow gold). `uv run linux3d list` shows them as "to buy". Change the filaments in `src/linux3d/filaments.py`.
 
@@ -47,7 +48,7 @@ uv run linux3d slice              # optional, needs PrusaSlicer: times, M600 che
 uv run linux3d render             # PNG previews in out/*/render (add --gif for a turning GIF)
 ```
 
-`export` exits with status 1 if a part has a problem. Every command makes both the standees and the ornaments (only the ornament for Znurt). The output has one folder per kind, with the same layout inside:
+`export` exits with status 1 if a part has a problem. Every command makes both the standees and the ornaments (only the ornament for Znurt and the GNOME logo). The output has one folder per kind, with the same layout inside:
 
 | Folder | Contents |
 |---|---|
@@ -73,7 +74,7 @@ uv run linux3d export gentoo_logo --bands violet,grey --set colours=path919=viol
 uv run linux3d slice --material pla                      # slice with Prusament PLA
 ```
 
-Useful parameters: `height`, `bands`, `support` (a post when the figure would lean, see Stability), `colours` (SVG element id or colour → filament, e.g. `--set colours=path919=violet,#b8b8b8=drop`), `margin` (border around the drawing), `backing` (`outline`, `hull`, `circle` or `rounded_rect`), `base_t` and `band_t` (band thickness), `min_foot` and `tenon_h`, `pedestal_colour`, `text_colour`, `pedestal_h`, `pedestal_w`, `pedestal_d`, `title`. For the ornaments: `ornament_h` (height of the drawing), `ornament_t` (body of each half), `hole_d` (hanging hole), `hang_from` (an SVG element id: the hole goes through that shape instead of a tab, see below) and `standee` (`false` for an ornament only). `--height` changes only the standee. Both halves of an ornament must fit side by side on the bed, so `ornament_h` goes up to about 100 mm for the Plasma logo, 110 mm for Larry and 40 mm for the wide Znurt; beyond that, `export` stops with an error before it writes any file.
+Useful parameters: `height`, `bands`, `support` (a post when the figure would lean, see Stability), `colours` (SVG element id or colour → filament, e.g. `--set colours=path919=violet,#b8b8b8=drop`), `margin` (border around the drawing), `backing` (`outline`, `hull`, `circle`, `centred_circle` or `rounded_rect`), `base_t` and `band_t` (band thickness), `min_foot` and `tenon_h`, `pedestal_colour`, `text_colour`, `pedestal_h`, `pedestal_w`, `pedestal_d`, `title`. For the ornaments: `ornament_h` (height of the drawing), `ornament_t` (body of each half), `hole_d` (hanging hole), `hang_from` (an SVG element id: the hole goes through that shape instead of a tab, see below) and `standee` (`false` for an ornament only). `--height` changes only the standee. Both halves of an ornament must fit side by side on the bed, so `ornament_h` goes up to about 100 mm for the Plasma logo, 110 mm for Larry and 40 mm for the wide Znurt; beyond that, `export` stops with an error before it writes any file.
 
 Thicknesses and heights (`base_t`, `band_t`, `pedestal_h`, `text_h`, `ornament_t`) must be whole numbers of 0.2 mm layers; the command refuses other values, because the colour change would land one layer late.
 
@@ -133,6 +134,7 @@ The ornaments (`out/ornaments/`), both halves on one plate:
 | `fedora_logo_ornament_light_blue-white` | white at 1.40 mm | 29 min | 14 g |
 | `katie_ornament_black-light_green-bright_green-white-yellow-gold` | light green 1.40, bright green 2.20, white 3.00, yellow 3.80, gold 4.60 mm | 45 min | 10 g |
 | `znurt_ornament_violet-white-black-orange` | white 1.40, black 2.20, orange 3.00 mm | 19 min | 7 g |
+| `gnome_logo_ornament_white-black` | black at 1.40 mm | 39 min | 20 g |
 
 \* PrusaSlicer 2.9.6 estimates (Prusament PETG, 0.20mm STRUCTURAL), not counting the time for the filament changes.
 
@@ -163,10 +165,10 @@ The slot is 0.10 mm wider than the tenon on each side. This worked well in PETG 
 
 ## Christmas tree ornaments
 
-Every figure is also an ornament for the Christmas tree, 70 mm high (plus the hanging tab), with the drawing on both sides. Znurt is only an ornament: its saucer is 35 mm high and 104 mm wide.
+Every figure is also an ornament for the Christmas tree, 70 mm high (plus the hanging tab), with the drawing on both sides. Znurt is only an ornament: its saucer is 35 mm high and 104 mm wide. So is the GNOME logo: the black foot, 61 mm high, in the middle of a white disc 83 mm wide.
 
 - **Two halves, glued back to back.** With one extruder, the face on the bed comes out in one colour. So each ornament is two halves, printed together on one plate with the same colour changes. Glue them with their flat bed faces together.
-- **The back.** Turned over, the back half must have the mirror image of the front's outline, or the two do not line up. If the outline is symmetric (the KDE square, the Plasma and Debian discs), the back half is simply a copy of the front, and the drawing reads the right way round from behind too. Otherwise (Gentoo, Larry, Konqi, Katie, Tux, GNU, Arch, Fedora, Znurt) the back half is the mirror image: from behind, the drawing looks as if you saw it through the ornament.
+- **The back.** Turned over, the back half must have the mirror image of the front's outline, or the two do not line up. If the outline is symmetric (the KDE square, the Plasma, Debian and GNOME discs), the back half is simply a copy of the front, and the drawing reads the right way round from behind too. Otherwise (Gentoo, Larry, Konqi, Katie, Tux, GNU, Arch, Fedora, Znurt) the back half is the mirror image: from behind, the drawing looks as if you saw it through the ornament.
 - **It hangs upright.** A tab with a 4 mm hole (for an ornament hook or a thin ribbon) sits on top, straight above the centre of mass, so the ornament does not hang crooked. The tab is in the body colour and lies outside the drawing, which keeps its shape and colours. `export` prints how far each ornament hangs off upright (0.01° at most). `out/ornaments/render/<name>_hang.png` checks it on the solids: a plumb line drops from the top of the hole, where the hook rests, and the mark on the centre of mass of the solids lies on it. The hole does not always sit over the middle of the drawing: Larry's head on the right balances his body and tail on the left, so his hole sits above the ear on the left, next to the horn. Znurt hangs from its antenna instead (`hang_from`): the 3 mm hole goes through the ball, which becomes an orange eyelet together with the border around it. The ball lies 0.3 mm beside the centre of mass, so the hole sits that far off the middle of the eyelet, and Znurt hangs upright too. Both checks treat the ornament as solid plastic. The real print has sparse infill inside the thicker colour bands, which moves the centre of mass a little: measured on the sliced G-code, by 0.3 mm at most (Katie, 0.4°).
 - **Dowels line the halves up.** The glued face of each half has two small blind holes (2 mm wide, 0.6 mm deep). Cut two pieces of 1.75 mm filament, about 1 mm long, and put them into the holes of one half before you glue: they hold the two halves in place while the glue sets.
 - **Glue.** For PETG, use cyanoacrylate (super glue) or a two-part epoxy, a thin layer, and press the halves together for a minute. A toothpick through both hanging holes helps to line them up too.
@@ -184,12 +186,14 @@ The models use official artwork. See the `ATTRIBUTION.md` files in `src/linux3d/
 - the GNU head: Aurélio A. Heckert, CC BY-SA 2.0;
 - the Debian Open Use Logo: Software in the Public Interest, Inc., CC BY-SA 3.0 (or LGPL-3.0-or-later);
 - the Arch Linux logo: Thayer Williams, CC BY-NC-SA 3.0, so **the Arch Linux models are for non-commercial use only**;
-- the Fedora logo: the Fedora Design Team, CC BY-SA 4.0 (the trademarks excepted).
+- the Fedora logo: the Fedora Design Team, CC BY-SA 4.0 (the trademarks excepted);
+- the GNOME logo: the GNOME Foundation's brand kit, CC BY-SA 4.0 according to the file's metadata (the trademark excepted).
 
-Gentoo is a trademark of the Gentoo Foundation, Inc. KDE® is a registered trademark of KDE e.V. Linux® is the registered trademark of Linus Torvalds. The GNU head is a trademark of the GNU Project. Debian is a registered trademark owned by Software in the Public Interest, Inc. The Arch Linux name and logo are recognized trademarks. Fedora® and the Infinity design logo are trademarks of Red Hat, Inc. This project is not affiliated with any of them. Please do not sell prints of the logos without their permission. Two of them ask for more:
+Gentoo is a trademark of the Gentoo Foundation, Inc. KDE® is a registered trademark of KDE e.V. Linux® is the registered trademark of Linus Torvalds. The GNU head is a trademark of the GNU Project. Debian is a registered trademark owned by Software in the Public Interest, Inc. The Arch Linux name and logo are recognized trademarks. Fedora® and the Infinity design logo are trademarks of Red Hat, Inc. GNOME and the GNOME logo are trademarks of the GNOME Foundation. This project is not affiliated with any of them. Please do not sell prints of the logos without their permission. Three of them ask for more:
 
 - **Fedora:** the [Fedora trademark guidelines](https://docs.fedoraproject.org/en-US/legal/trademarks/) need the Fedora Council's permission for the Fedora logo on any merchandise or other non-software goods, sold or not.
 - **Arch Linux:** the [trademark policy](https://terms.archlinux.org/docs/trademark-policy/) needs a license for merchandising, and asks to keep the ™ sign intact. The models leave the ™ out: it is 4 mm tall and prints whole only on a logo of about 140 mm or more.
+- **GNOME:** the [logo page](https://foundation.gnome.org/trademark-and-logo/) asks third parties for written permission before they use the logo (licensing@gnome.org), and allows it in black or white only, unchanged. The ornament keeps the foot black, but puts it on a white disc with a hanging tab, which may count as a change: ask the Foundation first.
 
 The pedestal lettering uses Noto Sans Bold (SIL Open Font License 1.1).
 

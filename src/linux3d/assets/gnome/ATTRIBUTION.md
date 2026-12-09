@@ -1,0 +1,7 @@
+# GNOME artwork
+
+This file is an unchanged copy. The models in this repository are derivatives of it.
+
+- `gnome_brandmark.svg`: the GNOME logo (the foot), from the brand asset kit of the GNOME Foundation (https://brand.gnome.org, `logos/gnome-logos.zip`, the file dated 2022-06-28). License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as stated in the file's metadata; it covers the artwork, not the trademark. Besides the dark foot, the file holds a white background square and a white copy of the foot outside its view: `figures.py` leaves both out, so only the dark foot is left.
+
+GNOME and the GNOME logo are trademarks of the GNOME Foundation. Its [logo page](https://foundation.gnome.org/trademark-and-logo/) asks third parties for written permission before they use the logo (licensing@gnome.org). The logo must be black or white, depending on the background (no other colours), and must not be rotated or embedded in other images. The [trademark guidelines](https://foundation.gnome.org/trademark-guidelines) also forbid any change to the logo. The models keep the foot black and upright and scale it uniformly. But they put it on a white disc with a hanging tab, and the cleanups for the printer move its edges by a hair. Under the rules above, this may count as embedding or changing the logo: ask the Foundation for permission before you print it. This project is not affiliated with or endorsed by the GNOME Foundation.

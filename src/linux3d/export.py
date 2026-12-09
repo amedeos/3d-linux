@@ -3,7 +3,7 @@
     out/standees/   standees, pedestals and the slot gauge
     out/ornaments/  Christmas tree ornaments (two halves each)
 
-A figure with `standee=False` (Znurt) has only an ornament.
+A figure with `standee=False` (Znurt, the GNOME logo) has only an ornament.
 
 Each folder has the same layout:
 - stl/: one STL per part, already in its print orientation.
@@ -311,7 +311,7 @@ def export_ornaments(folder: Path, figs: list[Figure]) -> dict[str, list[str]]:
 
 
 def defined_ornament_only(fig: Figure) -> bool:
-    """The registry defines the figure as an ornament only (Znurt). A one-off
+    """The registry defines the figure as an ornament only (Znurt, the GNOME logo). A one-off
     `--set standee=false` does not count: its standee files stay."""
     return fig.name in FIGURES and not FIGURES[fig.name].standee
 
@@ -363,7 +363,7 @@ def export_all(out: Path, figs: list[Figure] | None = None,
     figs = figs if figs is not None else list(FIGURES.values())
     for fig in figs:
         ornament_fits_bed(fig)
-    standees = [fig for fig in figs if fig.standee]  # Znurt is an ornament only
+    standees = [fig for fig in figs if fig.standee]  # not Znurt and the GNOME logo
     for fig in figs:
         if defined_ornament_only(fig):  # an export from when it still had a standee
             for item in remove_standee_outputs(out / P.STANDEES, fig):

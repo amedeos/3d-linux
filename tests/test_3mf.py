@@ -70,7 +70,7 @@ def test_one_schedule_per_plate():
     for fig in FIGS:
         standee = [p for p in PLATES if p.startswith(f"{fig.name}_standee")]
         ped = [p for p in PLATES if p.startswith(f"{fig.name}_pedestal")]
-        if not fig.standee:  # an ornament only (Znurt)
+        if not fig.standee:  # an ornament only (Znurt, the GNOME logo)
             assert standee == ped == []
             continue
         assert len(standee) == len(ped) == 1

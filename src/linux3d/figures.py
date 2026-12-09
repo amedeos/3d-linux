@@ -7,7 +7,8 @@ top of band k, so from the front you see its colour. A tenon under the figure pl
 into a pedestal, which prints standing up.
 
 The same drawing and bands also make a Christmas tree ornament (ornament.py), at its own
-size `ornament_h`. A figure with `standee=False` (Znurt) is an ornament only.
+size `ornament_h`. A figure with `standee=False` (Znurt, the GNOME logo) is an ornament
+only.
 
 The drawing only ever scales uniformly (the Gentoo logo guidelines forbid any
 distortion), so `height` alone sets the size.
@@ -41,13 +42,16 @@ class Figure:
     colours: tuple[tuple[str, str], ...] = ()
     min_opacity: float = 0.6  # more transparent shapes are shading: left out
     background: str | None = None  # filament for holes enclosed by the drawing
-    backing: str = "outline"  # body shape: outline | hull | circle | rounded_rect
+    # body shape: outline | hull | circle (the smallest around the drawing) | centred_circle
+    # (centred on the middle of the drawing) | rounded_rect
+    backing: str = "outline"
     margin: float = 1.2  # border of the body colour around the drawing (mm)
     corner: float = 8.0  # corner radius of the rounded_rect backing (mm)
     base_t: float = BASE_T  # thickness of the body (band 0), also the tenon
     band_t: float = BAND_T  # every further colour band
     # --- standing up -------------------------------------------------------------------
-    standee: bool = True  # False: an ornament only, with no standee and no pedestal (Znurt)
+    # False: an ornament only, with no standee and no pedestal (Znurt, the GNOME logo)
+    standee: bool = True
     min_foot: float = 14.0  # total width of the flat contact at the bottom (mm)
     ground: float = 0.0  # > 0: a bar of the body colour, this high (mm), under the feet
     # when the centre of mass lies beside the foot, add a post of the body colour under
@@ -125,7 +129,7 @@ class Figure:
         if self.ornament_t < P.MIN_ORNAMENT_T - 1e-9:
             raise ValueError(f"{self.name}: ornament_t = {self.ornament_t} leaves too little "
                              f"above the dowel sockets; use at least {P.MIN_ORNAMENT_T}")
-        if self.backing not in ("outline", "hull", "circle", "rounded_rect"):
+        if self.backing not in ("outline", "hull", "circle", "centred_circle", "rounded_rect"):
             raise ValueError(f"{self.name}: unknown backing {self.backing!r}")
         if not self.svg_path.is_file():
             raise FileNotFoundError(self.svg_path)
@@ -255,6 +259,24 @@ FIGURES = {f.name: f for f in [
         # of wall around it (2.08 is the least), so 35 mm is not far above the smallest
         # size it can have (about 28 mm)
         hang_from="path3843", hole_d=3.0,
+    ),
+    Figure(
+        name="gnome_logo", title="GNOME", svg="gnome/gnome_brandmark.svg",
+        # the GNOME foot, black on a white disc (the GNOME Foundation allows the logo in
+        # black or white only). The file also has a white background square and a white
+        # copy of the foot outside its view: both go. `--set colours=...` replaces this
+        # whole map, so keep #ffffff=drop in it, or the square and the second foot come
+        # back (a white foot on black: --set bands=black,white
+        # --set colours=#ffffff=drop,#241f31=white)
+        bands=("white", "black"),
+        colours=(("#ffffff", DROP),),
+        # the foot is five pieces (four toes and the sole): a disc holds them together, and
+        # its outline is symmetric, so the back half is a copy and the foot reads the right
+        # way round from both sides. The foot sits in the middle of the disc, as in the
+        # brandmark's square; the smallest circle would put it 7 mm off centre
+        backing="centred_circle", margin=4.0,
+        standee=False,  # an ornament only
+        ornament_h=61.0,  # the foot: so the disc is 83 mm wide
     ),
 ]}
 
