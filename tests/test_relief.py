@@ -227,6 +227,26 @@ def test_circle_backing_is_round():
     assert sagitta < 0.02
 
 
+def test_centred_circle_puts_the_drawing_in_the_middle():
+    """The GNOME foot sits in the middle of its disc, as in the brandmark's square: as much
+    white on the left as on the right, and below as above. The smallest circle (`circle`)
+    put it 7 mm off centre. The farthest point of the foot lies `margin` inside the edge."""
+    from linux3d import ornament
+
+    def gaps(fig):
+        regions, body = relief.artwork(fig)
+        art = unary_union(list(regions.values()))
+        (ax0, ay0, ax1, ay1), (bx0, by0, bx1, by1) = art.bounds, body.bounds
+        return art, body, (ax0 - bx0, bx1 - ax1, ay0 - by0, by1 - ay1)
+
+    fig = ornament.as_ornament(FIGURES["gnome_logo"])
+    art, body, (left, right, below, above) = gaps(fig)
+    assert left == pytest.approx(right, abs=0.05) and below == pytest.approx(above, abs=0.05)
+    assert body.exterior.distance(art) == pytest.approx(fig.margin, abs=0.05)
+    _, _, (left, right, _, _) = gaps(replace(fig, backing="circle"))
+    assert right - left > 10  # why the GNOME logo needs it
+
+
 def test_foot_falls_back_to_the_widest_contact():
     """If min_foot is never reached, keep the widest chord, within max_cut."""
     fig = figure("gentoo_logo", min_foot=1000.0)

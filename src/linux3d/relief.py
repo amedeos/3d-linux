@@ -169,6 +169,14 @@ def _backing(fig: Figure, art: BaseGeometry) -> BaseGeometry:
         # minimum_bounding_circle is a 32-gon: rebuild a smooth circle from its centre
         centre = shapely.minimum_bounding_circle(art).centroid
         body = Point(centre).buffer(shapely.minimum_bounding_radius(art) + m, quad_segs=64)
+    elif fig.backing == "centred_circle":
+        # centred on the middle of the drawing, as a logo sits in its tile (the smallest
+        # circle put the GNOME foot 7 mm off centre): wider, and only the farthest point of
+        # the drawing lies `margin` inside the edge
+        x0, y0, x1, y1 = art.bounds
+        centre = np.array([(x0 + x1) / 2, (y0 + y1) / 2])
+        radius = np.hypot(*(shapely.get_coordinates(art) - centre).T).max()
+        body = Point(*centre).buffer(radius + m, quad_segs=64)
     else:  # rounded_rect
         x0, y0, x1, y1 = art.bounds
         c = min(fig.corner, (x1 - x0) / 2 + m, (y1 - y0) / 2 + m)
@@ -177,7 +185,8 @@ def _backing(fig: Figure, art: BaseGeometry) -> BaseGeometry:
     parts = polygons(_clean(body))
     if len(parts) != 1:
         raise ValueError(f"{fig.name}: the body falls apart into {len(parts)} pieces; "
-                         "use backing='hull', 'circle' or 'rounded_rect', or a larger margin")
+                         "use backing='hull', 'circle', 'centred_circle' or 'rounded_rect', or a "
+                         "larger margin")
     return parts[0]
 
 

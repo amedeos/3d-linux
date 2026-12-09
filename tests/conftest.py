@@ -8,8 +8,8 @@ from linux3d.export import ornament_parts, printable_parts
 from linux3d.figures import FIGURES
 
 FIGS = list(FIGURES.values())
-# the figures with a standee and a pedestal: Znurt is an ornament only. (Not STANDEES: that
-# is the name of the output folder in params.)
+# the figures with a standee and a pedestal: Znurt and the GNOME logo are ornaments only.
+# (Not STANDEES: that is the name of the output folder in params.)
 STANDEE_FIGS = [f for f in FIGS if f.standee]
 KINDS = ("standee", "ornament")  # the band tests run on both
 # every printable part by name: the standee and pedestal of the figures that have them,
